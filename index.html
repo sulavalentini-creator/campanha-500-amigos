@@ -215,11 +215,107 @@ footer {
     Era Uma Vez com Tina
   </p>
 </section>
+<section style="background:#fff; padding:25px; border-radius:20px; margin:25px 0;">
+  <h2>Faça parte dos nossos 500 amigos! ❤️</h2>
+  <p>Escolha sua contribuição. O valor mínimo é R$ 5,00.</p>
 
+  <label for="valor">Valor da contribuição:</label>
+  <input id="valor" type="number" min="5" step="0.01" value="5"
+    style="display:block; width:100%; padding:12px; margin:10px 0;">
+
+  <label for="email">Seu e-mail:</label>
+  <input id="email" type="email" placeholder="Digite seu e-mail"
+    style="display:block; width:100%; padding:12px; margin:10px 0;">
+
+  <button id="botaoPix" type="button">Contribuir com Pix</button>
+  <button id="botaoCartao" type="button">Pagar com cartão</button>
+
+  <div id="resultadoPagamento"></div>
+</section>
 <footer>
   Campanha 500 Amigos ❤️
 </footer>
 
 </main>
-</body>
+<script>
+const valor = document.getElementById("valor");
+const email = document.getElementById("email");
+const resultado = document.getElementById("resultadoPagamento");
+
+async function iniciarPagamento(tipo) {
+  const amount = Number(valor.value);
+  const payerEmail = email.value.trim();
+
+  if (!Number.isFinite(amount) || amount < 5) {
+    alert("A contribuição mínima é R$ 5,00.");
+    return;
+  }
+
+  if (!payerEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payerEmail)) {
+    alert("Digite um e-mail válido.");
+    return;
+  }
+
+  const botao = tipo === "pix"
+    ? document.getElementById("botaoPix")
+    : document.getElementById("botaoCartao");
+
+  botao.disabled = true;
+  resultado.innerHTML = "Preparando seu pagamento...";
+
+  try {
+    const endpoint = tipo === "pix"
+      ? "https://ciiyklqxldzzrorfshbd.supabase.co/functions/v1/criar-pix"
+      : "https://ciiyklqxldzzrorfshbd.supabase.co/functions/v1/criar-pagamento";
+
+    const resposta = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        amount,
+        email: payerEmail
+      })
+    });
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+      throw new Error(dados.error || "Não foi possível criar o pagamento.");
+    }
+
+    if (tipo === "pix") {
+      resultado.innerHTML = `
+        <h3>Pix gerado!</h3>
+        ${dados.qr_code_base64
+          ? `<img src="data:image/png;base64,${dados.qr_code_base64}"
+             alt="QR Code Pix" style="max-width:240px;width:100%;">`
+          : ""}
+        <p>Copie o código Pix:</p>
+        <textarea readonly style="width:100%;min-height:90px;">${dados.qr_code || ""}</textarea>
+        <button type="button" id="copiarPix">Copiar código Pix</button>
+        ${dados.ticket_url
+          ? `<p><a href="${dados.ticket_url}" target="_blank" rel="noopener">Abrir pagamento Pix</a></p>`
+          : ""}
+      `;
+
+      document.getElementById("copiarPix").onclick = () => {
+        navigator.clipboard.writeText(dados.qr_code);
+        alert("Código Pix copiado!");
+      };
+    } else {
+      if (!dados.checkout_url) {
+        throw new Error("O Mercado Pago não retornou o link de pagamento.");
+      }
+      window.location.href = dados.checkout_url;
+    }
+  } catch (erro) {
+    resultado.textContent = erro.message;
+  } finally {
+    botao.disabled = false;
+  }
+}
+
+document.getElementById("botaoPix").onclick = () => iniciarPagamento("pix");
+document.getElementById("botaoCartao").onclick = () => iniciarPagamento("cartao");
+</script></body>
 </html>

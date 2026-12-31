@@ -244,11 +244,19 @@ footer {
 </section>
 <section style="background:#fff; padding:25px; border-radius:20px; margin:25px 0;">
   <h2>Faça parte dos nossos 500 amigos! ❤️</h2>
-  <p>Escolha sua contribuição. O valor mínimo é R$ 5,00.</p>
+  <p>Escolha um dos valores ou digite quanto deseja contribuir. O valor mínimo é R$ 5,00. ❤️</p>
 
   <label for="valor">Valor da contribuição:</label>
-  <input id="valor" type="number" min="5" step="0.01" value="5"
-    style="display:block; width:100%; padding:12px; margin:10px 0;">
+ <div style="display:flex; gap:10px; flex-wrap:wrap; margin:12px 0;">
+  <button type="button" onclick="document.getElementById('valor').value='5'">R$ 5</button>
+  <button type="button" onclick="document.getElementById('valor').value='10'">R$ 10</button>
+  <button type="button" onclick="document.getElementById('valor').value='20'">R$ 20</button>
+  <button type="button" onclick="document.getElementById('valor').value='50'">R$ 50</button>
+</div>
+
+<input id="valor" type="number" min="5" step="0.01"
+placeholder="Digite o valor que deseja contribuir"
+style="display:block; width:100%; padding:12px; margin:10px 0;">
 
   <label for="email">Seu e-mail:</label>
   <input id="email" type="email" placeholder="Digite seu e-mail"

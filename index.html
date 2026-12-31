@@ -181,14 +181,14 @@ footer {
 </div>
 
 <div class="counter">
-  <div class="number">5</div>
+  <div class="number" id="totalAmigos">5</div>
   <strong>Amigos contabilizados de 500</strong>
 
   <div class="progress">
-    <div class="progress-fill"></div>
+    <div class="progress-fill" id="barraProgresso"></div>
   </div>
 
-  <strong>Faltam 495 amigos!</strong>
+  <strong id="amigosFaltando">Faltam 495 amigos!</strong>
 </div>
 
 <section>
@@ -344,5 +344,30 @@ async function iniciarPagamento(tipo) {
 
 document.getElementById("botaoPix").onclick = () => iniciarPagamento("pix");
 document.getElementById("botaoCartao").onclick = () => iniciarPagamento("cartao");
+  async function atualizarContador() {
+  try {
+    const resposta = await fetch(
+      "https://ciiyklqxldzzrorfshbd.supabase.co/functions/v1/contador-campanha"
+    );
+
+    if (!resposta.ok) {
+      throw new Error("Erro ao consultar contador");
+    }
+
+    const dados = await resposta.json();
+
+    document.getElementById("totalAmigos").textContent = dados.total;
+    document.getElementById("amigosFaltando").textContent =
+      `Faltam ${dados.faltam} amigos!`;
+
+    document.getElementById("barraProgresso").style.width =
+      `${dados.percentual}%`;
+
+  } catch (erro) {
+    console.error("Erro ao atualizar contador:", erro);
+  }
+}
+
+atualizarContador();
 </script></body>
 </html>

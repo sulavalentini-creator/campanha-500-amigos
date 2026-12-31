@@ -2,121 +2,222 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campanha 500 Amigos</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campanha 500 Amigos | Era Uma Vez com Tina</title>
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #fff8f1;
-      color: #49352e;
-      text-align: center;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    main {
-      max-width: 650px;
-      margin: 45px auto;
-      padding: 30px 22px;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff5f0;
+  color: #59434a;
+  line-height: 1.7;
+}
 
-    .heart {
-      font-size: 55px;
-    }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px 20px 55px;
+  text-align: center;
+}
 
-    h1 {
-      color: #b94f59;
-      font-size: 35px;
-      margin-bottom: 12px;
-    }
+.hero {
+  background: #fffaf7;
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 8px 30px rgba(120, 65, 75, .08);
+}
 
-    .intro {
-      font-size: 18px;
-      line-height: 1.6;
-    }
+.tina {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  border-radius: 20px;
+  display: block;
+  margin: 0 auto 25px;
+}
 
-    .counter {
-      background: white;
-      border-radius: 20px;
-      padding: 28px 20px;
-      margin: 30px 0;
-      box-shadow: 0 5px 22px #00000012;
-    }
+.heart {
+  font-size: 42px;
+  color: #b94f65;
+}
 
-    .number {
-      font-size: 55px;
-      font-weight: bold;
-      color: #b94f59;
-    }
+h1 {
+  color: #a74758;
+  font-size: clamp(30px, 5vw, 43px);
+  line-height: 1.2;
+  margin: 10px 0;
+}
 
-    .goal {
-      font-size: 17px;
-      margin: 8px 0 20px;
-    }
+.subtitle {
+  color: #95606a;
+  font-size: 21px;
+  font-weight: bold;
+}
 
-    .bar {
-      background: #f1e2dc;
-      height: 15px;
-      border-radius: 20px;
-      overflow: hidden;
-    }
+.intro {
+  font-size: 18px;
+  margin: 20px auto;
+  max-width: 680px;
+}
 
-    .progress {
-      width: 1%;
-      height: 100%;
-      background: #d47c83;
-    }
+.counter {
+  background: white;
+  border-radius: 22px;
+  padding: 30px 22px;
+  margin: 30px 0;
+  box-shadow: 0 8px 28px rgba(120, 65, 75, .09);
+}
 
-    .remaining {
-      margin-top: 15px;
-      font-weight: bold;
-    }
+.number {
+  font-size: 58px;
+  font-weight: bold;
+  color: #b94f65;
+  line-height: 1.2;
+}
 
-    .message {
-      font-size: 17px;
-      line-height: 1.7;
-    }
+.progress {
+  height: 15px;
+  background: #f0dedc;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0 12px;
+}
 
-    footer {
-      margin-top: 35px;
-      font-size: 14px;
-      color: #806c65;
-    }
-  </style>
+.progress-fill {
+  width: 1%;
+  height: 100%;
+  background: #b94f65;
+  border-radius: 20px;
+}
+
+section {
+  background: #fffaf7;
+  padding: 25px;
+  margin: 22px 0;
+  border-radius: 20px;
+  text-align: left;
+}
+
+h2 {
+  color: #a74758;
+  text-align: center;
+}
+
+footer {
+  color: #956f75;
+  padding: 20px;
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  main { padding: 18px 12px 35px; }
+  .hero { padding: 15px; }
+  section { padding: 20px; }
+}
+</style>
 </head>
 
 <body>
-  <main>
-    <div class="heart">❤️</div>
+<main>
 
-    <h1>Campanha 500 Amigos</h1>
+<div class="hero">
+  <div class="heart">❤️</div>
 
-    <p class="intro">
-      Uma campanha feita de amizade, carinho e solidariedade.
-      Cada contribuição nos aproxima da nossa meta!
-    </p>
+  <h1>Campanha 500 Amigos</h1>
 
-    <section class="counter">
-      <div class="number">5</div>
-      <div class="goal">Amigos contabilizados de 500</div>
+  <div class="subtitle">
+    500 pessoas. Um gesto de carinho.<br>
+    Muitas histórias para continuar!
+  </div>
 
-      <div class="bar">
-        <div class="progress"></div>
-      </div>
+  <img
+    class="tina"
+    src="Gratid%C3%A3o%20em%20Clima%20Natalino.png"
+    alt="Tia Tina, personagem do projeto Era Uma Vez com Tina"
+  >
 
-      <div class="remaining">Faltam 495 amigos!</div>
-    </section>
+  <p class="intro">
+    Olá! Eu sou a Tina!
+  </p>
 
-    <p class="message">
-      Cada amigo faz a diferença.
-      Obrigada por fazer parte dessa corrente de apoio!
-    </p>
+  <p class="intro">
+    Você já conhece o projeto <strong>Era Uma Vez com Tina</strong>?
+    É um espaço criado com muito carinho para levar histórias infantis,
+    aventuras, aprendizados e momentos especiais às crianças e suas famílias.
+  </p>
+</div>
 
-    <footer>
-      Campanha 500 Amigos ❤️
-    </footer>
-  </main>
+<div class="counter">
+  <div class="number">5</div>
+  <strong>Amigos contabilizados de 500</strong>
+
+  <div class="progress">
+    <div class="progress-fill"></div>
+  </div>
+
+  <strong>Faltam 495 amigos!</strong>
+</div>
+
+<section>
+  <h2>Por trás de cada história ❤️</h2>
+  <p>
+    Existem muitas horas de trabalho, dedicação e, principalmente,
+    muitos pedidos de histórias feitos pelas crianças e suas famílias.
+  </p>
+  <p>
+    Manter esse projeto vivo e continuar criando novos conteúdos
+    é um grande desafio.
+  </p>
+  <p>
+    Por isso, nasceu a <strong>Campanha 500 Amigos!</strong>
+  </p>
+</section>
+
+<section>
+  <h2>Como funciona?</h2>
+  <p>
+    Nossa meta é reunir 500 amigos que desejem apoiar esse projeto.
+  </p>
+  <p>
+    A contribuição é voluntária, a partir de <strong>R$ 5,00</strong>.
+    Cada pagamento confirmado representa um amigo na nossa corrente
+    de apoio, independentemente do valor contribuído.
+  </p>
+</section>
+
+<section>
+  <h2>Por que participar?</h2>
+  <p>
+    Sua contribuição ajuda a manter o projeto e possibilita que novas
+    histórias continuem chegando às crianças, com carinho,
+    criatividade e dedicação.
+  </p>
+</section>
+
+<section>
+  <h2>Vamos juntos? ❤️</h2>
+  <p>
+    Não importa o tamanho da contribuição. Cada gesto representa
+    apoio e incentivo para continuar contando histórias!
+  </p>
+  <p style="text-align:center">
+    <strong>Muito obrigada por fazer parte dessa história!</strong>
+  </p>
+  <p style="text-align:center">
+    Com carinho,<br>
+    <strong>Tia Tina ❤️</strong><br>
+    Era Uma Vez com Tina
+  </p>
+</section>
+
+<footer>
+  Campanha 500 Amigos ❤️
+</footer>
+
+</main>
 </body>
 </html>
